@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRIME AI</title>
+<style>
+:root{--bg:#fff;--panel:#fff;--text:#171717;--muted:#777;--line:#e8e8e8;--soft:#f5f5f5;--blue:#397bea;--shadow:0 2px 12px #00000008}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;height:100vh;overflow:hidden}button,input,textarea{font:inherit}button{cursor:pointer;color:inherit;border:0;background:transparent}#app{height:100dvh;display:flex;flex-direction:column}.top{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid transparent;flex-shrink:0}.round{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;background:#fff;font-size:22px}.brand{font-weight:700;font-size:20px;letter-spacing:-.5px}.brand span{color:var(--blue)}.top-right{display:flex;gap:10px;align-items:center}.main{flex:1;min-height:0;position:relative;display:flex}.view{display:none;flex:1;min-height:0;flex-direction:column}.view.active{display:flex}.home-content{width:min(760px,100%);margin:auto;padding:22px 20px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1}.greeting{font-size:clamp(27px,5vw,38px);font-weight:600;margin:0 0 28px;letter-spacing:-1px}.composer{width:100%;border:1px solid #dedede;border-radius:28px;padding:13px 14px;box-shadow:var(--shadow);display:flex;gap:10px;align-items:flex-end;background:white}.composer textarea{border:0;outline:0;resize:none;min-height:34px;max-height:140px;flex:1;padding:8px 0;color:var(--text);background:transparent}.send{width:38px;height:38px;border-radius:50%;background:#171717;color:white;font-size:20px}.quick{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:15px}.chip{border:1px solid var(--line);padding:10px 13px;border-radius:22px;font-size:13px;background:#fff}.bottomnav{height:58px;display:flex;justify-content:center;align-items:center;gap:22px;flex-shrink:0}.navbtn{width:48px;height:42px;border-radius:22px;font-size:22px;color:#777}.navbtn.active{background:#f1f1f1;color:#111}.chat-area{width:min(760px,100%);margin:0 auto;display:flex;flex-direction:column;flex:1;min-height:0;padding:15px 18px}.messages{flex:1;overflow:auto;display:flex;flex-direction:column;gap:18px;padding:8px 0 18px}.msg{max-width:88%;line-height:1.5;font-size:15px;white-space:pre-wrap}.msg.user{align-self:flex-end;background:#f1f1f1;border-radius:20px;padding:12px 16px}.msg.ai{align-self:flex-start;padding:4px 0}.chat-area .composer{margin-bottom:10px}.subhead{height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid var(--line)}.subhead h2{font-size:23px;font-weight:500;margin:0}.settings-scroll{overflow:auto;padding:20px 20px 30px;width:min(680px,100%);margin:0 auto;flex:1}.group{border:1px solid var(--line);border-radius:28px;overflow:hidden;margin-bottom:24px}.setting-row{width:100%;min-height:62px;padding:15px 18px;display:flex;align-items:center;gap:17px;text-align:left;border-bottom:1px solid var(--line);font-size:17px;background:white}.setting-row:last-child{border-bottom:0}.setting-row .ico{width:27px;text-align:center;font-size:22px}.setting-row .arrow{margin-left:auto;color:#888;font-size:24px}.setting-row .detail{margin-left:auto;color:#888;font-size:15px}.setting-row.blue{color:var(--blue)}.account{display:flex;align-items:center;gap:12px}.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#34495e;color:white;font-size:12px}.searchbar{position:sticky;bottom:0;margin:12px 0 0;border:1px solid var(--line);border-radius:28px;display:flex;align-items:center;gap:12px;padding:0 16px;background:white;box-shadow:var(--shadow)}.searchbar input{border:0;outline:0;flex:1;min-width:0;padding:17px 0;font-size:16px}.more-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:20px}.tile{height:130px;border:1px solid var(--line);border-radius:28px;padding:20px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;box-shadow:var(--shadow);font-weight:600;font-size:18px}.tile .tileicon{font-size:25px;color:#397bea}.section-title{font-size:14px;color:var(--muted);margin:12px 0}.history-item{padding:13px 16px;border-radius:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;width:100%;font-size:15px}.history-item:hover,.history-item.selected{background:#f0f0f0}.drawer-back{position:fixed;inset:0;background:#0006;z-index:5;display:none}.drawer-back.open{display:block}.drawer{position:absolute;left:0;top:0;bottom:0;width:min(84vw,330px);background:white;padding:18px 14px;display:flex;flex-direction:column;box-shadow:4px 0 20px #0001}.drawer-links{display:flex;flex-direction:column;gap:2px}.drawer-link{padding:12px 14px;border-radius:13px;text-align:left;font-weight:600;font-size:16px}.drawer-link:hover{background:#f4f4f4}.drawer-line{border:0;border-top:1px solid var(--line);margin:15px 8px}.history-list{overflow:auto;flex:1}.drawer-bottom{display:flex;gap:8px;padding:8px}.primary{background:var(--blue);color:white;border-radius:20px;padding:12px 16px;font-weight:600}.empty{margin:auto;text-align:center;color:var(--muted);padding:30px}.detail-page{padding:24px;width:min(650px,100%);margin:0 auto;overflow:auto}.detail-page h3{font-size:22px}.detail-page p{color:var(--muted);line-height:1.5}.toggle{margin-left:auto;width:42px;height:24px;border-radius:15px;background:#ccc;padding:3px}.toggle:after{content:"";display:block;width:18px;height:18px;border-radius:50%;background:white;transition:.15s}.toggle.on{background:var(--blue)}.toggle.on:after{transform:translateX(18px)}.toast{position:fixed;bottom:75px;left:50%;transform:translateX(-50%);background:#222;color:white;padding:10px 16px;border-radius:20px;font-size:13px;display:none;z-index:10}
+@media(min-width:760px){.main{max-width:1100px;width:100%;margin:auto}.home-content{padding-bottom:30px}.settings-scroll{padding-top:28px}.top{padding:0 28px}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <button class="round" id="menuBtn" aria-label="Open menu">☰</button>
+    <div class="brand">PRIME <span>AI</span></div>
+    <div class="top-right"><button class="round" id="newBtn" aria-label="New chat">＋</button><button class="round" id="settingsBtn" aria-label="Settings">⚙</button></div>
+  </header>
+  <main class="main">
+    <section class="view active" id="homeView">
+      <div class="home-content">
+        <h1 class="greeting" id="greeting">What can I help with?</h1>
+        <div class="composer"><textarea id="homeInput" rows="1" placeholder="Message PRIME AI"></textarea><button class="send" id="homeSend" aria-label="Send">↑</button></div>
+        <div class="quick"><button class="chip" data-prompt="Help me learn something new">＋ Learn something</button><button class="chip" data-prompt="Help me write something">✎ Write</button><button class="chip" data-prompt="Explain this in simple words">▤ Explain</button><button class="chip" data-prompt="Help me brainstorm ideas">◈ Brainstorm</button></div>
+      </div>
+    </section>
+    <section class="view" id="chatView">
+      <div class="chat-area"><div class="messages" id="messages"></div><div class="composer"><textarea id="chatInput" rows="1" placeholder="Message PRIME AI"></textarea><button class="send" id="chatSend" aria-label="Send">↑</button></div></div>
+    </section>
+    <section class="view" id="moreView">
+      <div class="more-grid">
+        <button class="tile" data-page="Library">Library <span class="tileicon">▤</span></button>
+        <button class="tile" data-page="Projects">Projects <span class="tileicon">📁</span></button>
+        <button class="tile" data-page="Scheduled">Scheduled <span class="tileicon">◷</span></button>
+        <button class="tile" data-page="Remote">Remote <span class="tileicon">⌘</span></button>
+        <button class="tile" data-page="Plugins">Plugins <span class="tileicon">◉</span></button>
+        <button class="tile" data-page="Customize">Customize <span class="tileicon">☷</span></button>
+      </div>
+    </section>
+    <section class="view" id="settingsView">
+      <div class="subhead"><button class="round" data-back>←</button><h2>Settings</h2><button class="round" id="infoBtn">ⓘ</button></div>
+      <div class="settings-scroll" id="settingsScroll">
+        <div class="group">
+          <button class="setting-row" data-page="Account"><span class="avatar">PT</span><span>Account</span><span class="detail">Prime Trader</span><span class="arrow">›</span></button>
+          <button class="setting-row" data-page="Switch account"><span class="ico">⟳</span>Switch account<span class="arrow">›</span></button>
+          <button class="setting-row blue" data-page="Upgrade to PRIME AI Plus"><span class="ico">✧</span>Upgrade to PRIME AI Plus<span class="arrow">›</span></button>
+        </div>
+        <div class="group"><button class="setting-row" data-page="Customize PRIME AI"><span class="ico">♙</span><span>Customize PRIME AI<br><small style="color:#888">Personality, memory and more</small></span><span class="arrow">›</span></button></div>
+        <div class="group">
+          <button class="setting-row" data-page="General"><span class="ico">⚙</span>General<span class="arrow">›</span></button>
+          <button class="setting-row" data-page="Usage and limits"><span class="ico">▣</span>Usage and limits<span class="arrow">›</span></button>
+          <button class="setting-row" data-page="Notifications"><span class="ico">♧</span>Notifications<span class="arrow">›</span></button>
+          <button class="setting-row" data-page="Voice"><span class="ico">♬</span>Voice<span class="arrow">›</span></button>
+          <button class="setting-row" data-page="Safety"><span class="ico">⬡</span>Safety<span class="arrow">›</span></button>
+          <button class="setting-row" data-page="Security and login"><span class="ico">♙</span>Security and login<span class="arrow">›</span></button>
+          <button class="setting-row" data-page="Codex"><span class="ico">❋</span>Codex<span class="arrow">›</span></button>
+          <button class="setting-row" data-page="Storage"><span class="ico">▱</span>Storage<span class="arrow">›</span></button>
+          <button class="setting-row" data-page="Privacy center"><span class="ico">⬡</span>Privacy center<span class="arrow">›</span></button>
+          <button class="setting-row" data-page="History and data"><span class="ico">▤</span>History and data<span class="arrow">›</span></button>
+          <button class="setting-row" data-page="Ads controls"><span class="ico">⚑</span>Ads controls<span class="arrow">›</span></button>
+        </div>
+        <div class="searchbar"><span>⌕</span><input id="settingsSearch" placeholder="Search settings"><span>♩</span></div>
+      </div>
+    </section>
+    <section class="view" id="detailView"><div class="subhead"><button class="round" data-back>←</button><h2 id="detailTitle">Library</h2><button class="round" id="detailMore">⋯</button></div><div class="detail-page" id="detailBody"></div></section>
+    <section class="view" id="imagesView"><div class="empty"><h2>Images</h2><p>Your generated images will appear here.</p><button class="primary" id="imageNew">Create an image</button></div></section>
+  </main>
+  <nav class="bottomnav"><button class="navbtn active" data-view="homeView" aria-label="Home">⌂</button><button class="navbtn" data-view="imagesView" aria-label="Images">▧</button><button class="navbtn" data-view="moreView" aria-label="More">⠿</button></nav>
+</div>
+<div class="drawer-back" id="drawerBack"><aside class="drawer">
+  <div class="drawer-links"><button class="drawer-link" data-view="homeView">⌂　Home</button><button class="drawer-link" data-view="imagesView">▧　Images</button><button class="drawer-link" data-view="moreView">⠿　More</button></div>
+  <hr class="drawer-line"><div class="section-title">Chats</div><div class="history-list" id="historyList"><div class="empty">Your chats will appear here</div></div>
+  <div class="drawer-bottom"><button class="primary" id="drawerNew">✎ New chat</button><button class="round" id="drawerSearch">⌕</button><button class="round" id="drawerSettings">⚙</button></div>
+</aside></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+let currentView='homeView', previousView='homeView', chats=[], activeChat=null;
+function showView(id){if(!$( '#'+id))return; $$('.view').forEach(v=>v.classList.remove('active')); $('#'+id).classList.add('active'); currentView=id; $$('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.view===id)); $('#drawerBack').classList.remove('open');}
+function toast(t){let e=$('#toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2200)}
+function newChat(){activeChat={title:'New chat',messages:[]};chats.unshift(activeChat);$('#messages').innerHTML='';$('#homeInput').value='';$('#chatInput').value='';renderHistory();showView('homeView');$('#greeting').textContent='What can I help with?'}
+function renderHistory(){let h=$('#historyList');h.innerHTML='';if(!chats.length){h.innerHTML='<div class="empty">Your chats will appear here</div>';return}chats.forEach((c,i)=>{let b=document.createElement('button');b.className='history-item'+(c===activeChat?' selected':'');b.textContent=c.title;b.onclick=()=>{activeChat=c;renderMessages();showView('chatView');$('#drawerBack').classList.remove('open')};h.appendChild(b)})}
+function renderMessages(){let m=$('#messages');m.innerHTML='';if(!activeChat)return;activeChat.messages.forEach(x=>{let d=document.createElement('div');d.className='msg '+x.role;d.textContent=x.text;m.appendChild(d)});m.scrollTop=m.scrollHeight}
+function send(text){text=(text||'').trim();if(!text)return;if(!activeChat){activeChat={title:text.slice(0,34),messages:[]};chats.unshift(activeChat)}if(activeChat.title==='New chat')activeChat.title=text.slice(0,34);activeChat.messages.push({role:'user',text});activeChat.messages.push({role:'ai',text:'PRIME AI preview is working. This is a design demo, so AI answers need a real AI API connection to work.'});renderMessages();renderHistory();$('#homeInput').value='';$('#chatInput').value='';showView('chatView')}
+function openDetail(name){previousView=currentView;$('#detailTitle').textContent=name;let descriptions={Library:'Your saved files and creations will show up here.',Projects:'Create a project to keep chats and files together.',Scheduled:'Your scheduled tasks will appear here.',Remote:'Remote tools and connected workspaces will appear here.',Plugins:'Connect plugins to add more capabilities.',Customize:'Adjust PRIME AI personality and preferences.',Account:'Manage your PRIME AI account details.', 'Switch account':'Account switching preview.','Upgrade to PRIME AI Plus':'Plans and upgrades will appear here.','Customize PRIME AI':'Personalize how PRIME AI responds.',General:'Theme, language and app preferences.', 'Usage and limits':'View your usage and available limits.',Notifications:'Choose which notifications you receive.',Voice:'Voice options will be available here.',Safety:'Safety and content preferences.', 'Security and login':'Manage sign-in and account security.',Codex:'Coding tools and tasks.',Storage:'Manage files and saved items.', 'Privacy center':'Review privacy options.', 'History and data':'Manage chat history and data.', 'Ads controls':'Manage advertising preferences.'};$('#detailBody').innerHTML='<h3>'+escapeHtml(name)+'</h3><p>'+escapeHtml(descriptions[name]||'Settings for '+name+'.')+'</p><div class="group"><button class="setting-row" id="demoAction">Open '+escapeHtml(name)+' options <span class="arrow">›</span></button><button class="setting-row" id="demoToggle">Enable preview option <span class="toggle" id="toggleSwitch"></span></button></div><p>Preview only. Some features need a backend or account connection.</p>';$('#demoAction').onclick=()=>toast(name+' preview opened');$('#demoToggle').onclick=()=>$('#toggleSwitch').classList.toggle('on');showView('detailView')}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('#menuBtn').onclick=()=>$('#drawerBack').classList.add('open');$('#drawerBack').onclick=e=>{if(e.target.id==='drawerBack')$('#drawerBack').classList.remove('open')};$('#settingsBtn').onclick=()=>showView('settingsView');$('#newBtn').onclick=newChat;$('#drawerNew').onclick=newChat;$('#drawerSettings').onclick=()=>showView('settingsView');$('#drawerSearch').onclick=()=>toast('Search preview');$('#homeSend').onclick=()=>send($('#homeInput').value);$('#chatSend').onclick=()=>send($('#chatInput').value);['homeInput','chatInput'].forEach(id=>$('#'+id).addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send(e.target.value)}}));$$('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));$$('[data-back]').forEach(b=>b.onclick=()=>showView(previousView==='detailView'?'settingsView':previousView));$$('[data-page]').forEach(b=>b.onclick=()=>openDetail(b.dataset.page));$$('[data-prompt]').forEach(b=>b.onclick=()=>send(b.dataset.prompt));$('#settingsSearch').addEventListener('input',e=>{let q=e.target.value.toLowerCase();$$('#settingsView .setting-row').forEach(r=>r.style.display=r.textContent.toLowerCase().includes(q)?'flex':'none')});$('#infoBtn').onclick=()=>toast('PRIME AI settings preview');$('#detailMore').onclick=()=>toast('More options');$('#imageNew').onclick=()=>{showView('homeView');$('#homeInput').focus();toast('Ask PRIME AI to create an image')};
+</script>
+</body>
+</html>
